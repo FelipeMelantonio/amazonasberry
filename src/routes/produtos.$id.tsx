@@ -70,7 +70,7 @@ function ProductDetail() {
           <div className="mt-8">
             <p className="text-sm font-semibold mb-3">Tamanho</p>
             <div className="grid grid-cols-3 gap-2">
-              {product.sizes.map((s, i) => (
+              {product.sizes.map((s: { label: string; price: number }, i: number) => (
                 <button
                   key={s.label}
                   onClick={() => setSize(i)}
@@ -91,7 +91,7 @@ function ProductDetail() {
             <div className="mt-6">
               <p className="text-sm font-semibold mb-3">Toppings & Complementos</p>
               <div className="flex flex-wrap gap-2">
-                {product.toppings.map((t) => {
+                {product.toppings.map((t: string) => {
                   const on = toppings.includes(t);
                   return (
                     <button
