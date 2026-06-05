@@ -1,11 +1,13 @@
-import acaiBowl from "@/assets/product-acai-bowl.jpg";
-import acaiCup from "@/assets/product-acai-cup.jpg";
-import milkshake from "@/assets/product-milkshake.jpg";
-import popsicle from "@/assets/product-popsicle.jpg";
-import sorvete from "@/assets/product-sorvete.jpg";
-import potao from "@/assets/product-potao.jpg";
+import copoAcai1 from "@/assets/copo-acai-1.png";
+import copoAcai2 from "@/assets/copo-acai-2.png";
+import copoAcaiCarrossel1 from "@/assets/copo-acai-carrossel1.png";
+import copoAcaiCarrossel2 from "@/assets/copo-acai-carrossel-2.png";
+import milkshake1 from "@/assets/milkshake-carrossel-1.webp";
+import milkshake2 from "@/assets/milkshake-carrossel-2.webp";
+import picole from "@/assets/picole-mosaico.webp";
+import poteAcai from "@/assets/pote-acai-background.png";
 
-export type ProductCategory = "Açaí" | "Sorvete" | "Milk-Shake" | "Polpa";
+export type ProductCategory = "Açaí" | "Sorvete" | "Milk-Shake" | "Picolé" | "Embalagens";
 
 export interface Product {
   id: string;
@@ -22,128 +24,137 @@ export interface Product {
 
 export const products: Product[] = [
   {
-    id: "acai-tradicional-300",
-    name: "Açaí Tradicional",
+    id: "acai-copo-self-service",
+    name: "Açaí no Copo",
     category: "Açaí",
-    shortDescription: "Açaí cremoso batido na hora com a polpa pura da Amazônia.",
+    shortDescription: "Copos de 270ml, 350ml, 500ml e 720ml para montar do seu jeito.",
     description:
-      "Nosso açaí tradicional é feito com a polpa pura, sem adição de açúcar ou xarope. Bata na hora e monte do seu jeito com os complementos.",
+      "Descubra a delícia do açaí combinado com ingredientes frescos e naturais. Escolha o tamanho ideal, aproveite uma grande variedade de complementos e crie sua combinação perfeita em nosso self-service.",
+    price: 14.9,
+    sizes: [
+      { label: "270ml", price: 14.9 },
+      { label: "350ml", price: 18.9 },
+      { label: "500ml", price: 24.9 },
+      { label: "720ml", price: 34.9 },
+    ],
+    toppings: ["Frutas da época", "Granola", "Leite condensado", "Leite em pó", "Paçoca"],
+    image: copoAcai1,
+    badge: "Self-service",
+  },
+  {
+    id: "acai-polpanorte",
+    name: "Açaí Polpanorte",
+    category: "Açaí",
+    shortDescription: "Do potinho ao potão, no tamanho perfeito para toda ocasião.",
+    description:
+      "Do potinho ao potão, o seu Açaí Polpanorte no tamanho perfeito para toda ocasião. Uma opção prática para consumir na loja, levar para casa ou compartilhar.",
     price: 18.9,
     sizes: [
-      { label: "300ml", price: 18.9 },
-      { label: "500ml", price: 24.9 },
-      { label: "720ml", price: 32.9 },
+      { label: "220ml", price: 18.9 },
+      { label: "1.5L", price: 46.9 },
+      { label: "5L", price: 129.9 },
+      { label: "10L", price: 239.9 },
     ],
-    toppings: ["Granola", "Banana", "Morango", "Leite condensado", "Paçoca"],
-    image: acaiCup,
-    badge: "Mais vendido",
+    toppings: ["Complementos variados", "Frutas da época"],
+    image: poteAcai,
+    badge: "Polpanorte",
   },
   {
-    id: "acai-bowl-completo",
-    name: "Bowl Completo",
+    id: "cupuaçu",
+    name: "Cupuaçu",
     category: "Açaí",
-    shortDescription: "Bowl generoso com granola crocante, banana e morango fresco.",
+    shortDescription: "Sabor exótico e tropical para variar o pedido.",
     description:
-      "Bowl pronto para devorar: açaí cremoso, granola caseira, fatias de banana e morango. Perfeito para uma refeição leve e energética.",
-    price: 26.9,
+      "Oferecemos o sabor exótico do cupuaçu, uma opção tropical deliciosa para quem quer variar mantendo uma experiência cremosa e refrescante.",
+    price: 16.9,
     sizes: [
-      { label: "400ml", price: 26.9 },
-      { label: "600ml", price: 34.9 },
+      { label: "270ml", price: 16.9 },
+      { label: "350ml", price: 20.9 },
+      { label: "500ml", price: 26.9 },
     ],
-    toppings: ["Mel", "Leite em pó", "Castanha", "Coco ralado"],
-    image: acaiBowl,
+    toppings: ["Frutas da época", "Granola", "Leite condensado"],
+    image: copoAcai2,
   },
   {
-    id: "milkshake-morango",
-    name: "Milk-Shake Morango",
-    category: "Milk-Shake",
-    shortDescription: "Milk-shake cremoso de morango com chantilly fresco no topo.",
+    id: "sorvete-artesanal",
+    name: "Sorvete Artesanal",
+    category: "Sorvete",
+    shortDescription: "Gelatos com mais de 20 sabores rotacionais.",
     description:
-      "Milk-shake gourmet feito com nosso sorvete artesanal de morango, leite gelado e finalizado com chantilly e morango fresco.",
+      "Na nossa loja, os sorvetes são uma verdadeira paixão. Produzidos com ingredientes de alta qualidade e um toque de criatividade, nossos sorvetes são uma experiência deliciosa que agrada a todos os paladares.",
+    price: 12.9,
+    sizes: [
+      { label: "1 bola", price: 12.9 },
+      { label: "2 bolas", price: 18.9 },
+      { label: "3 bolas", price: 24.9 },
+    ],
+    toppings: ["Toppings variados", "Calda", "Frutas"],
+    image: copoAcaiCarrossel2,
+    badge: "+20 sabores",
+  },
+  {
+    id: "milkshake-gourmet",
+    name: "Milk-Shake Gourmet",
+    category: "Milk-Shake",
+    shortDescription: "Milk-shakes exclusivos, cremosos e de fabricação própria.",
+    description:
+      "Os milk-shakes são produzidos com ingredientes de alta qualidade e um toque de criatividade. Nossos produtos são artesanais, cremosos e de fabricação própria.",
     price: 19.9,
     sizes: [
       { label: "400ml", price: 19.9 },
       { label: "550ml", price: 24.9 },
+      { label: "700ml", price: 29.9 },
     ],
-    toppings: ["Calda de chocolate", "Calda de morango", "Granulado", "M&M"],
-    image: milkshake,
+    toppings: ["Calda", "Chantilly", "Toppings variados"],
+    image: milkshake1,
+    badge: "Gourmet",
   },
   {
-    id: "picole-acai",
-    name: "Picolé de Açaí",
-    category: "Açaí",
-    shortDescription: "Picolé artesanal de açaí puro — refrescante e energético.",
-    description:
-      "Nosso picolé é feito com açaí natural, sem corantes ou conservantes. A pedida perfeita para os dias quentes.",
-    price: 8.5,
-    sizes: [
-      { label: "Unidade", price: 8.5 },
-      { label: "Caixa c/ 6", price: 45.0 },
-    ],
-    toppings: [],
-    image: popsicle,
-  },
-  {
-    id: "sorvete-acai",
-    name: "Sorvete de Açaí",
-    category: "Sorvete",
-    shortDescription: "Sorvete artesanal cremoso em cestinha de waffle crocante.",
-    description:
-      "Sorvete de açaí artesanal com a cremosidade que você ama, servido em cestinha de waffle crocante com frutas vermelhas e gotas de chocolate.",
-    price: 16.9,
-    sizes: [
-      { label: "1 bola", price: 12.9 },
-      { label: "2 bolas", price: 16.9 },
-      { label: "3 bolas", price: 21.9 },
-    ],
-    toppings: ["Calda quente", "Castanhas", "Frutas vermelhas"],
-    image: sorvete,
-  },
-  {
-    id: "potao-1l",
-    name: "Potão Família 1L",
-    category: "Açaí",
-    shortDescription: "Açaí cremoso para levar pra casa — rende para a família toda.",
-    description:
-      "O Potão Amazonas Berry é perfeito para compartilhar. 1 litro de açaí cremoso e natural para você montar do seu jeito em casa.",
-    price: 48.9,
-    sizes: [
-      { label: "1 Litro", price: 48.9 },
-      { label: "2 Litros", price: 89.9 },
-    ],
-    toppings: ["Kit completo de toppings (+R$ 12,90)"],
-    image: potao,
-    badge: "Família",
-  },
-  {
-    id: "polpa-acai",
-    name: "Polpa de Açaí 1kg",
-    category: "Polpa",
-    shortDescription: "Polpa pura congelada direto da Amazônia para você.",
-    description:
-      "Polpa de açaí 100% natural, congelada, vinda direto da Amazônia. Ideal para preparar em casa ou para revendedores.",
-    price: 38.0,
-    sizes: [
-      { label: "1kg", price: 38.0 },
-      { label: "5kg", price: 165.0 },
-    ],
-    toppings: [],
-    image: popsicle,
-  },
-  {
-    id: "milkshake-acai",
-    name: "Milk-Shake de Açaí",
+    id: "milkshake-especial",
+    name: "Milk-Shake Especial",
     category: "Milk-Shake",
-    shortDescription: "A combinação perfeita: cremosidade do shake com sabor de açaí.",
+    shortDescription: "Uma experiência cremosa para todos os paladares.",
     description:
-      "Nosso milk-shake exclusivo de açaí, batido com sorvete artesanal e finalizado com chantilly.",
+      "Exclusivos milk-shakes gourmet para quem busca uma bebida cremosa, personalizada e preparada com cuidado em cada detalhe.",
     price: 21.9,
     sizes: [
       { label: "400ml", price: 21.9 },
       { label: "550ml", price: 26.9 },
     ],
-    toppings: ["Granola", "Leite condensado", "Mel"],
-    image: milkshake,
+    toppings: ["Calda", "Chantilly", "Toppings variados"],
+    image: milkshake2,
+  },
+  {
+    id: "picoles-variados",
+    name: "Picolés Variados",
+    category: "Picolé",
+    shortDescription: "Picolés de sabores variados que atendem a qualquer gosto.",
+    description:
+      "Picolés de sabores variados, pensados para atender a diferentes gostos e completar a experiência da Amazonas Berry.",
+    price: 7.9,
+    sizes: [
+      { label: "Unidade", price: 7.9 },
+      { label: "Caixa", price: 39.9 },
+    ],
+    toppings: [],
+    image: picole,
+  },
+  {
+    id: "acai-toppings-frutas",
+    name: "Açaí com Toppings",
+    category: "Açaí",
+    shortDescription: "+15 toppings e frutas da época para montar sua combinação.",
+    description:
+      "Aproveite uma grande variedade de complementos e crie sua combinação perfeita em nosso self-service com toppings e frutas da época.",
+    price: 22.9,
+    sizes: [
+      { label: "350ml", price: 22.9 },
+      { label: "500ml", price: 28.9 },
+      { label: "720ml", price: 38.9 },
+    ],
+    toppings: ["Frutas da época", "Granola", "Leite condensado", "Leite em pó", "Paçoca"],
+    image: copoAcaiCarrossel1,
+    badge: "+15 toppings",
   },
 ];
 

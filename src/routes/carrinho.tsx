@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Minus, Plus, Trash2, ArrowRight } from "lucide-react";
+import { ArrowRight, Minus, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { products } from "@/data/products";
 
@@ -11,72 +11,80 @@ export const Route = createFileRoute("/carrinho")({
 function Cart() {
   const [items, setItems] = useState([
     { product: products[0], size: "500ml", price: 24.9, qty: 1 },
-    { product: products[2], size: "400ml", price: 19.9, qty: 2 },
+    { product: products[4], size: "400ml", price: 19.9, qty: 2 },
   ]);
 
-  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
   const delivery = 6.9;
   const total = subtotal + delivery;
 
   const updateQty = (idx: number, delta: number) =>
-    setItems((arr) => arr.map((it, i) => i === idx ? { ...it, qty: Math.max(1, it.qty + delta) } : it));
+    setItems((arr) => arr.map((item, i) => (i === idx ? { ...item, qty: Math.max(1, item.qty + delta) } : item)));
   const remove = (idx: number) => setItems((arr) => arr.filter((_, i) => i !== idx));
 
   return (
-    <div className="container mx-auto px-4 md:px-8 py-16 md:py-24">
-      <h1 className="font-display text-4xl md:text-5xl font-bold">Seu carrinho</h1>
-      <p className="text-muted-foreground mt-2">{items.length} {items.length === 1 ? "item" : "itens"} prontos para você</p>
+    <div className="container mx-auto px-4 py-16 md:px-8 md:py-24">
+      <h1 className="font-display text-4xl font-bold md:text-5xl">Seu carrinho</h1>
+      <p className="mt-2 text-muted-foreground">
+        {items.length} {items.length === 1 ? "item" : "itens"} prontos para você
+      </p>
 
       {items.length === 0 ? (
-        <div className="mt-16 text-center p-12 rounded-3xl bg-surface border border-border">
+        <div className="mt-16 rounded-lg border border-border bg-surface p-12 text-center">
           <p className="text-muted-foreground">Seu carrinho está vazio.</p>
-          <Link to="/produtos" className="mt-4 inline-block text-leaf font-semibold">Ir para o catálogo</Link>
+          <Link to="/produtos" className="mt-4 inline-block font-semibold text-leaf">
+            Ir para o catálogo
+          </Link>
         </div>
       ) : (
-        <div className="mt-10 grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-4">
-            {items.map((it, idx) => (
-              <div key={idx} className="flex gap-4 p-4 rounded-2xl bg-surface border border-border">
-                <img src={it.product.image} alt={it.product.name} width={120} height={120} className="w-24 h-24 rounded-xl object-cover" />
+        <div className="mt-10 grid gap-8 lg:grid-cols-3">
+          <div className="space-y-4 lg:col-span-2">
+            {items.map((item, idx) => (
+              <div key={`${item.product.id}-${idx}`} className="flex gap-4 rounded-lg border border-border bg-surface p-4">
+                <img src={item.product.image} alt={item.product.name} width={120} height={120} className="h-24 w-24 rounded-lg object-contain" />
                 <div className="flex-1">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-xs text-leaf uppercase tracking-wider font-semibold">{it.product.category}</p>
-                      <h3 className="font-display text-lg font-bold leading-tight">{it.product.name}</h3>
-                      <p className="text-xs text-muted-foreground mt-1">Tamanho: {it.size}</p>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-leaf">{item.product.category}</p>
+                      <h3 className="font-display text-lg font-bold leading-tight">{item.product.name}</h3>
+                      <p className="mt-1 text-xs text-muted-foreground">Tamanho: {item.size}</p>
                     </div>
-                    <button onClick={() => remove(idx)} className="text-muted-foreground hover:text-destructive p-1">
-                      <Trash2 className="w-4 h-4" />
+                    <button onClick={() => remove(idx)} className="p-1 text-muted-foreground hover:text-destructive" aria-label="Remover">
+                      <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                   <div className="mt-3 flex items-center justify-between">
-                    <div className="inline-flex items-center bg-background rounded-full border border-border">
-                      <button onClick={() => updateQty(idx, -1)} className="p-2 hover:text-leaf"><Minus className="w-3.5 h-3.5" /></button>
-                      <span className="w-8 text-center text-sm font-semibold">{it.qty}</span>
-                      <button onClick={() => updateQty(idx, 1)} className="p-2 hover:text-leaf"><Plus className="w-3.5 h-3.5" /></button>
+                    <div className="inline-flex items-center rounded-full border border-border bg-background">
+                      <button onClick={() => updateQty(idx, -1)} className="p-2 hover:text-leaf" aria-label="Diminuir">
+                        <Minus className="h-3.5 w-3.5" />
+                      </button>
+                      <span className="w-8 text-center text-sm font-semibold">{item.qty}</span>
+                      <button onClick={() => updateQty(idx, 1)} className="p-2 hover:text-leaf" aria-label="Aumentar">
+                        <Plus className="h-3.5 w-3.5" />
+                      </button>
                     </div>
-                    <p className="font-display text-lg font-bold">R$ {(it.price * it.qty).toFixed(2).replace(".", ",")}</p>
+                    <p className="font-display text-lg font-bold">R$ {(item.price * item.qty).toFixed(2).replace(".", ",")}</p>
                   </div>
                 </div>
               </div>
             ))}
           </div>
 
-          <aside className="h-fit p-6 rounded-2xl bg-surface border border-border lg:sticky lg:top-24">
+          <aside className="h-fit rounded-lg border border-border bg-surface p-6 lg:sticky lg:top-24">
             <h2 className="font-display text-xl font-bold">Resumo</h2>
             <div className="mt-4 space-y-2 text-sm">
               <Row label="Subtotal" value={`R$ ${subtotal.toFixed(2).replace(".", ",")}`} />
               <Row label="Entrega" value={`R$ ${delivery.toFixed(2).replace(".", ",")}`} />
             </div>
-            <div className="mt-4 pt-4 border-t border-border flex items-center justify-between">
+            <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
               <span className="font-semibold">Total</span>
               <span className="font-display text-2xl font-bold">R$ {total.toFixed(2).replace(".", ",")}</span>
             </div>
             <Link
               to="/checkout"
-              className="mt-6 w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-leaf text-leaf-foreground font-bold hover:bg-leaf/90 transition"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-leaf px-6 py-4 font-bold text-leaf-foreground transition hover:bg-leaf/90"
             >
-              Finalizar pedido <ArrowRight className="w-4 h-4" />
+              Finalizar pedido <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/produtos" className="mt-3 block text-center text-sm text-muted-foreground hover:text-foreground">
               Continuar comprando
@@ -90,6 +98,9 @@ function Cart() {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between"><span className="text-muted-foreground">{label}</span><span>{value}</span></div>
+    <div className="flex justify-between">
+      <span className="text-muted-foreground">{label}</span>
+      <span>{value}</span>
+    </div>
   );
 }

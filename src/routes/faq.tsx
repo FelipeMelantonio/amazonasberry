@@ -1,52 +1,67 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import shop from "@/assets/product-acai-cup.jpg";
+import faqImg from "@/assets/copo-acai-duvidas.webp";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
       { title: "Dúvidas Frequentes — Amazonas Berry" },
-      { name: "description", content: "Tire suas dúvidas sobre os produtos, atendimento e serviços da Amazonas Berry." },
+      { name: "description", content: "Confira as dúvidas mais comuns sobre a Amazonas Berry." },
     ],
   }),
   component: Faq,
 });
 
 const faqs = [
-  { q: "De onde vêm os ingredientes utilizados pela Amazonas Berry?", a: "Nossos ingredientes vêm diretamente da Amazônia, garantindo qualidade, frescor e o sabor autêntico do açaí. Trabalhamos com fornecedores que praticam a colheita sustentável." },
-  { q: "Quais são as opções de compra disponíveis na Amazonas Berry?", a: "Você pode comprar diretamente pelo nosso site, no balcão das lojas físicas ou por delivery via iFood e WhatsApp." },
-  { q: "Quais tamanhos de porções a Amazonas Berry oferece?", a: "Temos copos de 230ml, 270ml, 500ml e 720ml, além do nosso famoso potão de 1L e 2L para levar para casa." },
-  { q: "Como é o atendimento na Amazonas Berry?", a: "Nosso atendimento é nossa marca. Treinamos cada colaborador para garantir uma experiência calorosa, ágil e personalizada." },
-  { q: "Qual a visão de futuro da Amazonas Berry?", a: "Crescer de forma sustentável, expandindo nossa rede de franquias e levando o melhor açaí do Brasil para cada vez mais cidades." },
-  { q: "Como a Amazonas Berry garante a melhor experiência aos seus clientes?", a: "Com ingredientes selecionados, ambiente acolhedor, atendimento excepcional e uma operação cada vez mais conectada ao cliente." },
+  {
+    q: "De onde vêm os ingredientes utilizados pela Amazonas Berry?",
+    a: "A Amazonas Berry utiliza ingredientes de alta qualidade provenientes de fontes sustentáveis, garantindo a transparência sobre a origem de cada componente.",
+  },
+  {
+    q: "Quais são as opções de compra disponíveis na Amazonas Berry?",
+    a: "A Amazonas Berry oferece várias opções de compra, incluindo lojas físicas bem localizadas e uma presença online robusta.",
+  },
+  {
+    q: "Quais tamanhos de porções a Amazonas Berry oferece?",
+    a: "A Amazonas Berry oferece uma variedade de tamanhos de porções para atender às diferentes necessidades e preferências dos clientes.",
+  },
+  {
+    q: "Como é o atendimento na Amazonas Berry?",
+    a: "A equipe é treinada para entender as necessidades dos clientes e proporcionar um atendimento cordial e eficiente.",
+  },
+  {
+    q: "Qual a visão de futura da Amazonas Berry?",
+    a: "Com base em seu histórico de crescimento sólido, a Amazonas Berry continua a explorar novas oportunidades de expansão, mantendo o compromisso com a qualidade e a sustentabilidade.",
+  },
+  {
+    q: "Como a Amazonas Berry garante a melhor experiência aos seus clientes?",
+    a: "A Amazonas Berry valoriza o feedback dos clientes, utilizando-o para aprimorar produtos e serviços, garantindo uma experiência personalizada.",
+  },
 ];
 
 function Faq() {
   return (
-    <div className="container mx-auto px-4 md:px-8 py-16 md:py-24">
-      <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">FAQ</p>
-        <h1 className="mt-3 font-display text-5xl md:text-6xl font-bold leading-[1.05]">
-          Dúvidas <span className="text-gradient-brand">Frequentes</span>
+    <div className="container mx-auto px-4 py-16 md:px-8 md:py-24">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Dúvidas Frequentes</p>
+        <h1 className="mt-3 font-display text-5xl font-bold leading-[1.05] md:text-6xl">
+          Confira as dúvidas mais comuns!
         </h1>
-        <p className="mt-4 text-lg text-muted-foreground">Confira as dúvidas mais comuns sobre a Amazonas Berry.</p>
       </div>
 
-      <div className="mt-16 grid lg:grid-cols-[1fr_400px] gap-12 lg:gap-16 items-start">
+      <div className="mt-16 grid items-start gap-12 lg:grid-cols-[1fr_420px]">
         <Accordion type="single" collapsible defaultValue="item-0">
           {faqs.map((f, i) => (
-            <AccordionItem key={i} value={`item-${i}`} className="border-border">
-              <AccordionTrigger className="text-left font-semibold py-5 hover:text-leaf hover:no-underline">
+            <AccordionItem key={f.q} value={`item-${i}`} className="border-border">
+              <AccordionTrigger className="py-5 text-left font-semibold hover:text-leaf hover:no-underline">
                 {f.q}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-relaxed">{f.a}</AccordionContent>
+              <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
 
-        <div className="hidden lg:block sticky top-24">
-          <img src={shop} alt="Açaí Amazonas Berry" loading="lazy" width={1024} height={1024} className="rounded-3xl w-full" />
-        </div>
+        <img src={faqImg} alt="Copo de açaí Amazonas Berry" loading="lazy" className="hidden w-full rounded-lg lg:block" />
       </div>
     </div>
   );

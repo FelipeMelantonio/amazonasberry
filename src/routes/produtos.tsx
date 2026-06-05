@@ -8,24 +8,39 @@ export const Route = createFileRoute("/produtos")({
   head: () => ({
     meta: [
       { title: "Nossos Produtos — Amazonas Berry" },
-      { name: "description", content: "Confira nosso catálogo completo de açaí, sorvetes, milk-shakes e polpas." },
+      {
+        name: "description",
+        content:
+          "Confira os produtos da Amazonas Berry: açaí Polpanorte, sorvetes, milk-shakes, picolés e complementos.",
+      },
     ],
   }),
   component: ProdutosPage,
 });
 
-const categories: ("Todos" | ProductCategory)[] = ["Todos", "Açaí", "Sorvete", "Milk-Shake", "Polpa"];
+const categories: ("Todos" | ProductCategory)[] = [
+  "Todos",
+  "Açaí",
+  "Sorvete",
+  "Milk-Shake",
+  "Picolé",
+  "Embalagens",
+];
 
 function ProdutosPage() {
   const [active, setActive] = useState<(typeof categories)[number]>("Todos");
   const filtered = active === "Todos" ? products : products.filter((p) => p.category === active);
 
   return (
-    <div className="container mx-auto px-4 md:px-8 py-16 md:py-24">
+    <div className="container mx-auto px-4 py-16 md:px-8 md:py-24">
       <SectionHeading
         eyebrow="Catálogo"
-        title={<>Nossos <span className="text-gradient-brand">Produtos</span></>}
-        description="Do potinho ao potão, do açaí ao milk-shake. Escolha o seu favorito."
+        title={
+          <>
+            Nossos <span className="text-gradient-brand">Produtos</span>
+          </>
+        }
+        description="Do potinho ao potão, o seu Açaí Polpanorte no tamanho perfeito para toda ocasião."
         align="center"
       />
 
@@ -34,10 +49,10 @@ function ProdutosPage() {
           <button
             key={c}
             onClick={() => setActive(c)}
-            className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${
+            className={`rounded-full px-5 py-2 text-sm font-semibold transition-all ${
               active === c
                 ? "bg-leaf text-leaf-foreground shadow-[var(--shadow-brand)]"
-                : "bg-surface border border-border text-muted-foreground hover:text-foreground"
+                : "border border-border bg-surface text-muted-foreground hover:text-foreground"
             }`}
           >
             {c}
