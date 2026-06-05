@@ -174,7 +174,7 @@ function Hero() {
 function Sobre() {
   return (
     <section className="container mx-auto px-4 py-24 md:px-8 md:py-32">
-      <SectionHeading eyebrow="Sobre a Amazonas Berry" title="Sobre a Amazonas Berry" />
+      <SectionHeading eyebrow="Sobre a Amazonas Berry" title="Sobre a Amazonas Berry" align="center" />
 
       <div className="mt-12 grid items-center gap-12 lg:grid-cols-2">
         <ProductImage src={sobreImg1} alt="Copo de açaí Amazonas Berry" />
@@ -327,22 +327,23 @@ function FaqSection() {
 }
 
 function MosaicSection() {
-  const images = [mosaicAcai, mosaicAcompanhamentos, mosaicBeach, mosaicAtletas, mosaicIfood, mosaicPicole];
+  const images = [mosaicPicole, mosaicAcompanhamentos, mosaicAcai, mosaicBeach, mosaicIfood, mosaicAtletas];
 
   return (
-    <section className="container mx-auto px-4 md:px-8">
-      <h2 className="max-w-xl font-display text-4xl font-bold leading-tight md:text-6xl">
-        Aquele açaí que combina com tudo!
-      </h2>
-      <div className="mt-10 grid aspect-square max-w-4xl grid-cols-3 grid-rows-3 gap-2 sm:gap-3">
-        {images.map((src, index) => (
-          <div
-            key={src}
-            className={`overflow-hidden rounded-lg bg-surface ${
-              index === 0 ? "col-span-2 row-span-2" : ""
-            }`}
-          >
-            <img src={src} alt="Mosaico Amazonas Berry" className="h-full w-full object-contain" />
+    <section className="px-4 md:px-8">
+      <div className="container mx-auto">
+        <h2 className="mx-auto max-w-5xl text-center font-display text-4xl font-bold leading-[1.08] md:text-6xl">
+          Aquele açaí que combina com tudo!
+        </h2>
+      </div>
+      <div className="mx-auto mt-10 grid max-w-7xl grid-cols-1 overflow-hidden rounded-lg border border-border bg-surface shadow-[var(--shadow-card)] sm:grid-cols-2 lg:grid-cols-3">
+        {images.map((src) => (
+          <div key={src} className="group aspect-[4/3] overflow-hidden border-border bg-background sm:border-r sm:border-b">
+            <img
+              src={src}
+              alt="Mosaico Amazonas Berry"
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
           </div>
         ))}
       </div>
@@ -378,8 +379,8 @@ function CarreirasSection() {
 function FranquiasSection() {
   return (
     <section className="container mx-auto px-4 pt-24 md:px-8 md:pt-32">
-      <SectionHeading eyebrow="Franquias Amazonas Berry" title="Franquias Amazonas Berry" />
-      <p className="mt-6 max-w-4xl text-lg text-muted-foreground">
+      <SectionHeading eyebrow="Franquias Amazonas Berry" title="Franquias Amazonas Berry" align="center" />
+      <p className="mx-auto mt-6 max-w-4xl text-center text-lg text-muted-foreground">
         Se você busca uma oportunidade de negócio de sucesso no setor de alimentação, torne-se um licenciado da
         marca. Somos uma marca sólida, inovadora e apaixonada por oferecer a melhor experiência em sabores aos
         nossos clientes.
@@ -387,8 +388,11 @@ function FranquiasSection() {
 
       <div className="mt-10 grid gap-4 md:grid-cols-2">
         {franchiseCards.map((card) => (
-          <div key={card.title} className="rounded-lg border border-border bg-surface p-6">
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-md bg-brand/20 text-leaf">
+          <div
+            key={card.title}
+            className="group rounded-lg border border-border bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:border-leaf/60 hover:bg-surface-2 hover:shadow-[var(--shadow-brand)]"
+          >
+            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-md bg-brand/20 text-leaf transition group-hover:bg-leaf group-hover:text-leaf-foreground">
               {card.icon}
             </div>
             <h3 className="font-display text-xl font-bold">{card.title}</h3>
@@ -397,16 +401,18 @@ function FranquiasSection() {
         ))}
       </div>
 
-      <div className="mt-10 rounded-lg bg-gradient-to-br from-brand to-brand-glow p-8 md:p-12">
-        <p className="max-w-4xl text-lg font-medium text-white">
+      <div className="relative mt-10 overflow-hidden rounded-lg border border-leaf/25 bg-surface p-8 shadow-[var(--shadow-card)] md:p-12">
+        <div className="absolute inset-0 bg-gradient-to-br from-brand/35 via-surface to-leaf/10" />
+        <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-leaf/10 blur-3xl" />
+        <p className="relative max-w-4xl text-lg font-medium text-foreground">
           Ao investir na Amazonas Berry, você tem a vantagem de contar com nosso know-how consolidado no mercado.
           Além disso, oferecemos suporte desde a abertura da parceria até o funcionamento diário do negócio.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="relative mt-8 flex flex-wrap gap-3">
           <a href="#" className="inline-flex items-center gap-2 rounded-md bg-leaf px-6 py-3 font-bold text-leaf-foreground">
             <MessageCircle className="h-4 w-4" /> Entre em contato
           </a>
-          <a href="tel:1438152514" className="inline-flex items-center gap-2 rounded-md border border-white/30 px-6 py-3 font-semibold text-white">
+          <a href="tel:1438152514" className="inline-flex items-center gap-2 rounded-md border border-border bg-background/40 px-6 py-3 font-semibold text-foreground transition hover:border-leaf hover:text-leaf">
             <Phone className="h-4 w-4" /> 14 3815-2514
           </a>
         </div>

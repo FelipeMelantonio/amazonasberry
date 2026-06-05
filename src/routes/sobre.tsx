@@ -20,7 +20,7 @@ export const Route = createFileRoute("/sobre")({
 function Sobre() {
   return (
     <div className="container mx-auto px-4 py-16 md:px-8 md:py-24">
-      <SectionHeading eyebrow="Sobre a Amazonas Berry" title="Sobre a Amazonas Berry" />
+      <SectionHeading eyebrow="Sobre a Amazonas Berry" title="Sobre a Amazonas Berry" align="center" />
 
       <div className="mt-16 grid items-center gap-12 lg:grid-cols-2">
         <ImageFrame src={sobreImg1} alt="Copo de açaí Amazonas Berry" />
