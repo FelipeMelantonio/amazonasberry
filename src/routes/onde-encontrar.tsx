@@ -14,8 +14,7 @@ export const Route = createFileRoute("/onde-encontrar")({
 function OndeEncontrar() {
   return (
     <div className="container mx-auto px-4 py-16 md:px-8 md:py-24">
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Onde Encontrar</p>
+      <div className="mx-auto max-w-5xl text-center">
         <h1 className="mt-3 font-display text-5xl font-bold leading-[1.05] md:text-6xl">Onde Encontrar</h1>
       </div>
 

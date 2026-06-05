@@ -41,7 +41,6 @@ function Franquias() {
       <div className="grid items-center gap-10 rounded-lg bg-surface p-6 md:grid-cols-2 md:p-10">
         <img src={careerImg} alt="Pote de açaí Amazonas Berry" className="max-h-[440px] w-full object-contain" />
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Carreiras</p>
           <h1 className="mt-3 font-display text-4xl font-bold md:text-5xl">Trabalhe Conosco</h1>
           <p className="mt-4 text-muted-foreground">
             Junte-se à nós e faça parte de uma equipe comprometida com a excelência e a sustentabilidade.
@@ -58,8 +57,7 @@ function Franquias() {
         </div>
       </div>
 
-      <div className="mt-20 max-w-4xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Franquias Amazonas Berry</p>
+      <div className="mt-20 max-w-6xl">
         <h2 className="mt-3 font-display text-5xl font-bold leading-[1.05] md:text-6xl">
           Franquias Amazonas Berry
         </h2>

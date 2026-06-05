@@ -42,15 +42,14 @@ const faqs = [
 function Faq() {
   return (
     <div className="container mx-auto px-4 py-16 md:px-8 md:py-24">
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Dúvidas Frequentes</p>
+      <div className="mx-auto max-w-5xl text-center">
         <h1 className="mt-3 font-display text-5xl font-bold leading-[1.05] md:text-6xl">
           Confira as dúvidas mais comuns!
         </h1>
       </div>
 
       <div className="mt-16 grid items-start gap-12 lg:grid-cols-[1fr_420px]">
-        <Accordion type="single" collapsible defaultValue="item-0">
+        <Accordion type="single" collapsible>
           {faqs.map((f, i) => (
             <AccordionItem key={f.q} value={`item-${i}`} className="border-border">
               <AccordionTrigger className="py-5 text-left font-semibold hover:text-leaf hover:no-underline">

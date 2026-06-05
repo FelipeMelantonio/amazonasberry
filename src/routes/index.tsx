@@ -140,7 +140,7 @@ function Home() {
 
 function Hero() {
   return (
-    <section className="relative -mt-16 flex min-h-[88vh] items-center overflow-hidden">
+    <section className="relative -mt-16 flex min-h-[100svh] items-center overflow-hidden">
       <img src={heroImg} alt="Pote de açaí Amazonas Berry" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-br from-background via-background/78 to-background/20" />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/50" />
@@ -310,7 +310,7 @@ function FaqSection() {
     <section className="container mx-auto px-4 py-24 md:px-8 md:py-32">
       <SectionHeading eyebrow="Dúvidas Frequentes" title="Confira as dúvidas mais comuns!" align="center" />
       <div className="mt-14 grid items-start gap-12 lg:grid-cols-[1fr_420px]">
-        <Accordion type="single" collapsible defaultValue="item-0">
+        <Accordion type="single" collapsible>
           {faqs.map((f, i) => (
             <AccordionItem key={f.q} value={`item-${i}`} className="border-border">
               <AccordionTrigger className="py-5 text-left font-semibold hover:text-leaf hover:no-underline">
@@ -334,16 +334,16 @@ function MosaicSection() {
       <h2 className="max-w-xl font-display text-4xl font-bold leading-tight md:text-6xl">
         Aquele açaí que combina com tudo!
       </h2>
-      <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-6">
+      <div className="mt-10 grid aspect-square max-w-4xl grid-cols-3 grid-rows-3 gap-2 sm:gap-3">
         {images.map((src, index) => (
-          <img
+          <div
             key={src}
-            src={src}
-            alt="Mosaico Amazonas Berry"
-            className={`h-full min-h-40 w-full rounded-lg object-cover ${
-              index === 0 || index === 3 ? "md:col-span-2 md:row-span-2" : "md:col-span-2"
+            className={`overflow-hidden rounded-lg bg-surface ${
+              index === 0 ? "col-span-2 row-span-2" : ""
             }`}
-          />
+          >
+            <img src={src} alt="Mosaico Amazonas Berry" className="h-full w-full object-contain" />
+          </div>
         ))}
       </div>
     </section>
@@ -356,7 +356,6 @@ function CarreirasSection() {
       <div className="grid items-center gap-10 rounded-lg bg-surface p-6 md:grid-cols-2 md:p-10">
         <ProductImage src={careerImg} alt="Pote de açaí Amazonas Berry" />
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Carreiras</p>
           <h2 className="mt-3 font-display text-4xl font-bold">Trabalhe Conosco</h2>
           <p className="mt-4 text-muted-foreground">
             Junte-se à nós e faça parte de uma equipe comprometida com a excelência e a sustentabilidade.
