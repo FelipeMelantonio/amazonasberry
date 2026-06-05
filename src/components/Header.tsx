@@ -28,7 +28,7 @@ export function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-background/85 backdrop-blur-xl border-b border-border"
+          ? "bg-background/90 backdrop-blur-xl border-b border-border shadow-[0_12px_40px_-28px_rgba(0,0,0,0.9)]"
           : "bg-transparent"
       }`}
     >
@@ -40,7 +40,7 @@ export function Header() {
             <Link
               key={item.to}
               to={item.to}
-              className="px-3 py-2 text-sm font-medium text-foreground/80 hover:text-foreground transition-colors rounded-md"
+              className="px-3 py-2 text-sm font-semibold text-foreground/80 hover:text-foreground transition-colors rounded-md"
               activeProps={{ className: "text-leaf" }}
             >
               {item.label}
@@ -51,7 +51,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link
             to="/carrinho"
-            className="relative p-2 rounded-full hover:bg-surface transition-colors"
+            className="relative p-2 rounded-md hover:bg-surface transition-colors"
             aria-label="Carrinho"
           >
             <ShoppingBag className="w-5 h-5" />
@@ -60,7 +60,7 @@ export function Header() {
             </span>
           </Link>
 
-          <Button asChild size="sm" className="hidden sm:inline-flex bg-leaf text-leaf-foreground hover:bg-leaf/90 font-semibold">
+          <Button asChild size="sm" className="hidden sm:inline-flex rounded-md bg-leaf text-leaf-foreground hover:bg-leaf/90 font-bold">
             <Link to="/produtos">Faça seu pedido</Link>
           </Button>
 

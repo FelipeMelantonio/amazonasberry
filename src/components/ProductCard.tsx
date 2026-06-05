@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { Plus } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import type { Product } from "@/data/products";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="group relative flex flex-col rounded-3xl overflow-hidden bg-surface border border-border hover:border-brand/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-brand)] h-full">
+    <article className="group relative flex flex-col rounded-lg overflow-hidden bg-surface border border-border hover:border-leaf/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-brand)] h-full">
       <Link to="/produtos/$id" params={{ id: product.id }} className="block aspect-[4/3] overflow-hidden bg-background">
         <img
           src={product.image}
@@ -46,9 +46,9 @@ export function ProductCard({ product }: { product: Product }) {
           <Link
             to="/produtos/$id"
             params={{ id: product.id }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-brand hover:bg-brand-glow text-primary-foreground text-sm font-semibold transition-colors shadow-[var(--shadow-brand)]"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-leaf hover:bg-leaf/90 text-leaf-foreground text-sm font-bold transition-colors shadow-[var(--shadow-brand)]"
           >
-            <Plus className="w-4 h-4" /> Comprar
+            <ShoppingBag className="w-4 h-4" /> Comprar
           </Link>
         </div>
       </div>

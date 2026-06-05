@@ -48,18 +48,16 @@ function Hero() {
         height={1280}
         className="absolute inset-0 w-full h-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-background/70 to-background/30" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/60" />
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-background/72 to-background/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/55" />
 
       <div className="container relative mx-auto px-4 md:px-8 pt-32 pb-16">
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-leaf/20 border border-leaf/30 text-leaf text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3 h-3" /> Direto da Amazônia
           </span>
-          <h1 className="mt-6 font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95]">
-            O açaí e sorvete mais
-            <span className="block text-gradient-brand">cremosos do Brasil</span>
-            estão aqui!
+          <h1 className="mt-6 font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.98] max-w-4xl">
+            O açaí e sorvete mais cremosos do Brasil estão aqui!
           </h1>
           <p className="mt-6 max-w-xl text-lg text-foreground/80">
             Peça agora pelo nosso site e receba em casa, ou venha provar a experiência completa em nossa loja.
@@ -67,19 +65,19 @@ function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               to="/produtos"
-              className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-leaf text-leaf-foreground font-bold text-base hover:bg-leaf/90 transition shadow-[var(--shadow-brand)]"
+              className="inline-flex items-center gap-2 px-7 py-4 rounded-md bg-leaf text-leaf-foreground font-bold text-base hover:bg-leaf/90 transition shadow-[var(--shadow-brand)]"
             >
               Faça seu pedido <ArrowRight className="w-5 h-5" />
             </Link>
             <Link
               to="/sobre"
-              className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-border text-foreground font-semibold text-base hover:bg-surface transition"
+              className="inline-flex items-center gap-2 px-7 py-4 rounded-md border border-border text-foreground font-semibold text-base hover:bg-surface transition"
             >
               Conheça a marca
             </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-3 gap-6 max-w-lg">
+          <div className="mt-12 grid grid-cols-3 gap-4 sm:gap-6 max-w-lg">
             <Stat n="10+" label="anos de mercado" />
             <Stat n="20+" label="sabores" />
             <Stat n="15+" label="toppings" />
@@ -264,7 +262,7 @@ function FaqSection() {
 function FranquiasTeaser() {
   return (
     <section className="container mx-auto px-4 md:px-8">
-      <div className="relative overflow-hidden rounded-3xl p-10 md:p-16 bg-gradient-to-br from-brand to-brand-glow shadow-[var(--shadow-brand)]">
+      <div className="relative overflow-hidden rounded-lg p-10 md:p-16 bg-gradient-to-br from-brand to-brand-glow shadow-[var(--shadow-brand)]">
         <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-leaf/30 blur-3xl" />
         <div className="relative grid md:grid-cols-2 gap-8 items-center">
           <div>
@@ -280,7 +278,7 @@ function FranquiasTeaser() {
           <div className="flex md:justify-end">
             <Link
               to="/franquias"
-              className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-background text-foreground font-bold hover:bg-leaf hover:text-leaf-foreground transition"
+              className="inline-flex items-center gap-2 px-7 py-4 rounded-md bg-background text-foreground font-bold hover:bg-leaf hover:text-leaf-foreground transition"
             >
               Quero ser franqueado <ArrowRight className="w-4 h-4" />
             </Link>
