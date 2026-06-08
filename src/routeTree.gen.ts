@@ -13,6 +13,7 @@ import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as ProdutosRouteImport } from './routes/produtos'
 import { Route as PedidoConfirmadoRouteImport } from './routes/pedido-confirmado'
 import { Route as OndeEncontrarRouteImport } from './routes/onde-encontrar'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as FranquiasRouteImport } from './routes/franquias'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as CheckoutRouteImport } from './routes/checkout'
@@ -38,6 +39,11 @@ const PedidoConfirmadoRoute = PedidoConfirmadoRouteImport.update({
 const OndeEncontrarRoute = OndeEncontrarRouteImport.update({
   id: '/onde-encontrar',
   path: '/onde-encontrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FranquiasRoute = FranquiasRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/faq': typeof FaqRoute
   '/franquias': typeof FranquiasRoute
+  '/login': typeof LoginRoute
   '/onde-encontrar': typeof OndeEncontrarRoute
   '/pedido-confirmado': typeof PedidoConfirmadoRoute
   '/produtos': typeof ProdutosRouteWithChildren
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/faq': typeof FaqRoute
   '/franquias': typeof FranquiasRoute
+  '/login': typeof LoginRoute
   '/onde-encontrar': typeof OndeEncontrarRoute
   '/pedido-confirmado': typeof PedidoConfirmadoRoute
   '/produtos': typeof ProdutosRouteWithChildren
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/faq': typeof FaqRoute
   '/franquias': typeof FranquiasRoute
+  '/login': typeof LoginRoute
   '/onde-encontrar': typeof OndeEncontrarRoute
   '/pedido-confirmado': typeof PedidoConfirmadoRoute
   '/produtos': typeof ProdutosRouteWithChildren
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/faq'
     | '/franquias'
+    | '/login'
     | '/onde-encontrar'
     | '/pedido-confirmado'
     | '/produtos'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/faq'
     | '/franquias'
+    | '/login'
     | '/onde-encontrar'
     | '/pedido-confirmado'
     | '/produtos'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/faq'
     | '/franquias'
+    | '/login'
     | '/onde-encontrar'
     | '/pedido-confirmado'
     | '/produtos'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   FaqRoute: typeof FaqRoute
   FranquiasRoute: typeof FranquiasRoute
+  LoginRoute: typeof LoginRoute
   OndeEncontrarRoute: typeof OndeEncontrarRoute
   PedidoConfirmadoRoute: typeof PedidoConfirmadoRoute
   ProdutosRoute: typeof ProdutosRouteWithChildren
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/onde-encontrar'
       fullPath: '/onde-encontrar'
       preLoaderRoute: typeof OndeEncontrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/franquias': {
@@ -252,6 +272,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   FaqRoute: FaqRoute,
   FranquiasRoute: FranquiasRoute,
+  LoginRoute: LoginRoute,
   OndeEncontrarRoute: OndeEncontrarRoute,
   PedidoConfirmadoRoute: PedidoConfirmadoRoute,
   ProdutosRoute: ProdutosRouteWithChildren,

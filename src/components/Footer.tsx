@@ -1,10 +1,14 @@
 import { Link } from "@tanstack/react-router";
+import { useLocation } from "@tanstack/react-router";
 import { Instagram, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 
 export function Footer() {
+  const location = useLocation();
+  const footerMargin = location.pathname.startsWith("/produtos") ? "mt-10" : "mt-32";
+
   return (
-    <footer className="mt-32 border-t border-border bg-surface/40">
+    <footer className={`${footerMargin} border-t border-border bg-surface/40`}>
       <div className="container mx-auto grid gap-12 px-4 py-16 md:grid-cols-4 md:px-8">
         <div className="space-y-4 md:col-span-2">
           <Logo />
@@ -14,10 +18,18 @@ export function Footer() {
           <div>
             <h4 className="mb-3 font-display text-sm font-bold text-leaf">Redes Sociais</h4>
             <div className="flex gap-3">
-              <a href="#" className="rounded-md bg-surface p-2 transition-colors hover:bg-brand" aria-label="Instagram">
+              <a
+                href="#"
+                className="rounded-md bg-surface p-2 transition-colors hover:bg-brand"
+                aria-label="Instagram"
+              >
                 <Instagram className="h-4 w-4" />
               </a>
-              <a href="#" className="rounded-md bg-surface p-2 transition-colors hover:bg-brand" aria-label="WhatsApp">
+              <a
+                href="#"
+                className="rounded-md bg-surface p-2 transition-colors hover:bg-brand"
+                aria-label="WhatsApp"
+              >
                 <MessageCircle className="h-4 w-4" />
               </a>
             </div>
@@ -27,13 +39,41 @@ export function Footer() {
         <div>
           <h4 className="mb-4 font-display text-sm font-bold text-leaf">Seções</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/sobre" className="hover:text-foreground">Sobre Nós</Link></li>
-            <li><Link to="/produtos" className="hover:text-foreground">Nossos Produtos</Link></li>
-            <li><Link to="/faq" className="hover:text-foreground">Dúvidas Frequentes</Link></li>
-            <li><Link to="/franquias" className="hover:text-foreground">Franquias</Link></li>
-            <li><Link to="/onde-encontrar" className="hover:text-foreground">Onde Encontrar</Link></li>
-            <li><a href="#" className="hover:text-foreground">Política de Privacidade</a></li>
-            <li><a href="#" className="hover:text-foreground">Política de Cookies</a></li>
+            <li>
+              <Link to="/sobre" className="hover:text-foreground">
+                Sobre Nós
+              </Link>
+            </li>
+            <li>
+              <Link to="/produtos" className="hover:text-foreground">
+                Nossos Produtos
+              </Link>
+            </li>
+            <li>
+              <Link to="/faq" className="hover:text-foreground">
+                Dúvidas Frequentes
+              </Link>
+            </li>
+            <li>
+              <Link to="/franquias" className="hover:text-foreground">
+                Franquias
+              </Link>
+            </li>
+            <li>
+              <Link to="/onde-encontrar" className="hover:text-foreground">
+                Onde Encontrar
+              </Link>
+            </li>
+            <li>
+              <a href="#" className="hover:text-foreground">
+                Política de Privacidade
+              </a>
+            </li>
+            <li>
+              <a href="#" className="hover:text-foreground">
+                Política de Cookies
+              </a>
+            </li>
           </ul>
         </div>
 

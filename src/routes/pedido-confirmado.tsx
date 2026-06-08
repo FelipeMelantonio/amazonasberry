@@ -14,8 +14,8 @@ function Confirmed() {
       </div>
       <h1 className="font-display text-4xl font-bold md:text-5xl">Pedido confirmado!</h1>
       <p className="mt-4 text-lg text-muted-foreground">
-        Recebemos seu pedido <span className="font-semibold text-foreground">#AB-2024-0421</span>. Em alguns minutos
-        você receberá uma confirmação no WhatsApp.
+        Recebemos seu pedido <span className="font-semibold text-foreground">#AB-2024-0421</span>.
+        Em alguns minutos você receberá uma confirmação no WhatsApp.
       </p>
 
       <div className="mt-10 rounded-lg border border-border bg-surface p-6 text-left">
@@ -23,15 +23,23 @@ function Confirmed() {
           <Package className="h-5 w-5 text-leaf" />
           <h2 className="font-display font-bold">Tempo estimado de entrega</h2>
         </div>
-        <p className="font-display text-3xl font-bold">35 - 45 min</p>
-        <p className="mt-1 text-sm text-muted-foreground">Você pode acompanhar tudo pelo nosso WhatsApp.</p>
+        <p className="text-3xl font-bold tabular-nums">3 dias úteis</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Você pode acompanhar tudo pelo nosso WhatsApp.
+        </p>
       </div>
 
       <div className="mt-10 flex flex-wrap justify-center gap-3">
-        <Link to="/" className="inline-flex items-center gap-2 rounded-md bg-brand px-6 py-3 font-semibold text-primary-foreground hover:bg-brand-glow">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 rounded-md bg-brand px-6 py-3 font-semibold text-primary-foreground hover:bg-brand-glow"
+        >
           <Home className="h-4 w-4" /> Voltar ao início
         </Link>
-        <Link to="/produtos" className="inline-flex items-center gap-2 rounded-md border border-border px-6 py-3 font-semibold hover:bg-surface">
+        <Link
+          to="/produtos"
+          className="inline-flex items-center gap-2 rounded-md border border-border px-6 py-3 font-semibold hover:bg-surface"
+        >
           Continuar comprando
         </Link>
       </div>

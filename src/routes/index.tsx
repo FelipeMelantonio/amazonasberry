@@ -1,8 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
+  ArrowUpRight,
   Check,
   Clock,
+  Images,
   MapPin,
   MessageCircle,
   Phone,
@@ -141,29 +143,39 @@ function Home() {
 function Hero() {
   return (
     <section className="relative -mt-16 flex min-h-[100svh] items-center overflow-hidden">
-      <img src={heroImg} alt="Pote de açaí Amazonas Berry" className="absolute inset-0 h-full w-full object-cover" />
+      <img
+        src={heroImg}
+        alt="Pote de açaí Amazonas Berry"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
       <div className="absolute inset-0 bg-gradient-to-br from-background via-background/78 to-background/20" />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/50" />
 
       <div className="container relative mx-auto px-4 pb-16 pt-32 md:px-8">
         <div className="max-w-3xl">
-          <img src={logo} alt="Amazonas Berry" width={308} height={123} className="h-20 w-auto object-contain md:h-28" />
+          <img
+            src={logo}
+            alt="Amazonas Berry"
+            width={308}
+            height={123}
+            className="h-20 w-auto object-contain md:h-28"
+          />
           <h1 className="mt-8 max-w-4xl font-display text-5xl font-bold leading-[0.98] md:text-7xl lg:text-8xl">
             O açaí natural mais delicioso da cidade!
           </h1>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link
-              to="/produtos"
+            <a
+              href="/produtos"
               className="inline-flex items-center gap-2 rounded-md bg-leaf px-7 py-4 text-base font-bold text-leaf-foreground shadow-[var(--shadow-brand)] transition hover:bg-leaf/90"
             >
               Faça o seu pedido <ArrowRight className="h-5 w-5" />
-            </Link>
-            <Link
-              to="/sobre"
+            </a>
+            <a
+              href="#sobre"
               className="inline-flex items-center gap-2 rounded-md border border-border px-7 py-4 text-base font-semibold text-foreground transition hover:bg-surface"
             >
               Sobre a Amazonas Berry
-            </Link>
+            </a>
           </div>
         </div>
       </div>
@@ -173,21 +185,28 @@ function Hero() {
 
 function Sobre() {
   return (
-    <section className="container mx-auto px-4 py-24 md:px-8 md:py-32">
-      <SectionHeading eyebrow="Sobre a Amazonas Berry" title="Sobre a Amazonas Berry" align="center" />
+    <section className="container mx-auto px-4 py-16 md:px-8 md:py-24">
+      <div id="sobre" className="scroll-mt-28">
+        <SectionHeading
+          eyebrow="Sobre a Amazonas Berry"
+          title="Sobre a Amazonas Berry"
+          align="center"
+        />
+      </div>
 
       <div className="mt-12 grid items-center gap-12 lg:grid-cols-2">
         <ProductImage src={sobreImg1} alt="Copo de açaí Amazonas Berry" />
         <div className="space-y-4 text-muted-foreground">
           <p>
-            Na Amazonas Berry, nosso foco é oferecer açaí de qualidade superior, diretamente da Amazônia,
-            garantindo o sabor autêntico e os nutrientes essenciais da fruta. Com 10 anos de experiência e um
-            compromisso inabalável com a excelência, estamos continuamente inovando e expandindo nossas
-            operações para atender à crescente demanda por nossos produtos únicos.
+            Na Amazonas Berry, nosso foco é oferecer açaí de qualidade superior, diretamente da
+            Amazônia, garantindo o sabor autêntico e os nutrientes essenciais da fruta. Com 10 anos
+            de experiência e um compromisso inabalável com a excelência, estamos continuamente
+            inovando e expandindo nossas operações para atender à crescente demanda por nossos
+            produtos únicos.
           </p>
           <p>
-            Nosso objetivo é garantir a satisfação do cliente através de um açaí excepcional e um serviço de
-            primeira classe, consolidando nossa posição como líderes no mercado de açaí.
+            Nosso objetivo é garantir a satisfação do cliente através de um açaí excepcional e um
+            serviço de primeira classe, consolidando nossa posição como líderes no mercado de açaí.
           </p>
         </div>
       </div>
@@ -195,35 +214,54 @@ function Sobre() {
       <div className="mt-16 grid items-center gap-12 lg:grid-cols-2">
         <div className="space-y-4 text-muted-foreground lg:order-1">
           <p>
-            Ao longo dos anos, a empresa tem experimentado um crescimento consistente no número de lojas,
-            expandindo sua presença de forma significativa. A Amazonas Berry é reconhecida pelo mercado pela
-            qualidade excepcional do seu açaí.
+            Ao longo dos anos, a empresa tem experimentado um crescimento consistente no número de
+            lojas, expandindo sua presença de forma significativa. A Amazonas Berry é reconhecida
+            pelo mercado pela qualidade excepcional do seu açaí.
           </p>
           <p>
-            Utilizando métodos de produção sustentáveis e ingredientes naturais de alta qualidade, a empresa
-            garante um produto final que se destaca pela textura e sabor autênticos.
+            Utilizando métodos de produção sustentáveis e ingredientes naturais de alta qualidade, a
+            empresa garante um produto final que se destaca pela textura e sabor autênticos.
           </p>
           <p>
-            Além do açaí tradicional, a empresa investe em inovação, oferecendo variedades que atendem às
-            preferências diversificadas dos consumidores, como opções orgânicas, sem açúcar adicionado e
-            combinações com frutas tropicais.
+            Além do açaí tradicional, a empresa investe em inovação, oferecendo variedades que
+            atendem às preferências diversificadas dos consumidores, como opções orgânicas, sem
+            açúcar adicionado e combinações com frutas tropicais.
           </p>
         </div>
-        <ProductImage src={sobreImg2} alt="Copo de açaí com acompanhamentos" className="lg:order-2" />
+        <ProductImage
+          src={sobreImg2}
+          alt="Copo de açaí com acompanhamentos"
+          className="lg:order-2"
+        />
       </div>
 
-      <div className="mt-16 grid gap-4 md:grid-cols-3">
-        <Pillar image={acaiFruta1} title="Personalização de Produtos">
-          Oferecemos uma ampla gama de produtos de açaí, isso inclui opções como açaí puro, misturado com frutas
-          tropicais ou em versões orgânicas.
+      <div className="mt-16 grid gap-5 md:grid-cols-3">
+        <Pillar
+          image={acaiFruta1}
+          icon={<Settings className="h-5 w-5" />}
+          eyebrow="Escolha livre"
+          title="Personalização de Produtos"
+        >
+          Oferecemos uma ampla gama de produtos de açaí, isso inclui opções como açaí puro,
+          misturado com frutas tropicais ou em versões orgânicas.
         </Pillar>
-        <Pillar image={acaiFruta2} title="Atendimento Excepcional">
-          Colocamos um forte foco na experiência do cliente, garantindo que cada interação seja positiva e
-          satisfatória.
+        <Pillar
+          image={acaiFruta2}
+          icon={<Users className="h-5 w-5" />}
+          eyebrow="Cuidado real"
+          title="Atendimento Excepcional"
+        >
+          Colocamos um forte foco na experiência do cliente, garantindo que cada interação seja
+          positiva e satisfatória.
         </Pillar>
-        <Pillar image={acaiFruta3} title="Ambiente aconchegante e Agradável">
-          Nossas lojas são projetadas para criar uma atmosfera acolhedora e agradável para uma experiência
-          positiva durante a visita.
+        <Pillar
+          image={acaiFruta3}
+          icon={<Leaf className="h-5 w-5" />}
+          eyebrow="Loja acolhedora"
+          title="Ambiente aconchegante e Agradável"
+        >
+          Nossas lojas são projetadas para criar uma atmosfera acolhedora e agradável para uma
+          experiência positiva durante a visita.
         </Pillar>
       </div>
     </section>
@@ -232,21 +270,24 @@ function Sobre() {
 
 function ProdutosSection() {
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-8">
-        <SectionHeading
-          eyebrow="Nossos Produtos"
-          title="Nossos Produtos"
-          description="Do potinho ao potão, o seu Açaí Polpanorte no tamanho perfeito para toda ocasião."
-          align="center"
-        />
+        <div id="produtos" className="scroll-mt-28">
+          <SectionHeading
+            eyebrow="Nossos Produtos"
+            title="Nossos Produtos"
+            description="Do potinho ao potão, o seu Açaí Polpanorte no tamanho perfeito para toda ocasião."
+            align="center"
+          />
+        </div>
 
         <div className="mt-14 grid items-center gap-10 lg:grid-cols-2">
           <div>
             <h3 className="font-display text-3xl font-bold">O melhor açaí do mercado</h3>
             <p className="mt-4 text-muted-foreground">
-              Descubra a delícia do açaí combinado com ingredientes frescos e naturais. A Amazonas Berry oferece
-              uma variedade de produtos para satisfazer seu paladar e promover uma alimentação saudável.
+              Descubra a delícia do açaí combinado com ingredientes frescos e naturais. A Amazonas
+              Berry oferece uma variedade de produtos para satisfazer seu paladar e promover uma
+              alimentação saudável.
             </p>
             <FeatureList items={acaiFeatures} />
           </div>
@@ -266,11 +307,13 @@ function ProdutosSection() {
             label="Sabores Rotacionais"
           />
           <div>
-            <h3 className="font-display text-3xl font-bold">Uma variedade de sorvetes e milk-shakes</h3>
+            <h3 className="font-display text-3xl font-bold">
+              Uma variedade de sorvetes e milk-shakes
+            </h3>
             <p className="mt-4 text-muted-foreground">
-              Na nossa loja, os sorvetes e milk-shakes são uma verdadeira paixão. Produzidos com ingredientes de
-              alta qualidade e um toque de criatividade, nossos sorvetes são uma experiência deliciosa que agrada
-              a todos os paladares.
+              Na nossa loja, os sorvetes e milk-shakes são uma verdadeira paixão. Produzidos com
+              ingredientes de alta qualidade e um toque de criatividade, nossos sorvetes são uma
+              experiência deliciosa que agrada a todos os paladares.
             </p>
             <FeatureList items={sorveteFeatures} />
           </div>
@@ -278,6 +321,14 @@ function ProdutosSection() {
 
         <div className="mt-16">
           <ProductCarousel products={products} />
+          <div className="mt-8 text-center">
+            <a
+              href="/produtos"
+              className="inline-flex items-center gap-2 rounded-md border border-leaf/40 bg-surface px-6 py-3 font-bold text-foreground transition hover:border-leaf hover:text-leaf"
+            >
+              Ver catálogo completo <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -287,19 +338,30 @@ function ProdutosSection() {
 function PedidoBanner() {
   return (
     <section className="relative overflow-hidden py-24 md:py-32">
-      <img src={heroImg} alt="Açaí cremoso Amazonas Berry" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-brand/70" />
+      <img
+        src={heroImg}
+        alt="Açaí cremoso Amazonas Berry"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-background/55" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/55 to-background/20" />
       <div className="container relative mx-auto px-4 text-center md:px-8">
-        <img src={logo} alt="Amazonas Berry" width={308} height={123} className="mx-auto h-20 w-auto object-contain md:h-28" />
+        <img
+          src={logo}
+          alt="Amazonas Berry"
+          width={308}
+          height={123}
+          className="mx-auto h-20 w-auto object-contain md:h-28"
+        />
         <h2 className="mx-auto mt-8 max-w-5xl font-display text-4xl font-bold leading-tight text-white md:text-6xl">
           O açaí e sorvete mais cremosos do Brasil estão aqui!
         </h2>
-        <Link
-          to="/produtos"
+        <a
+          href="/produtos"
           className="mt-8 inline-flex items-center gap-2 rounded-md bg-leaf px-7 py-4 font-bold text-leaf-foreground transition hover:bg-leaf/90"
         >
           Faça o seu pedido <ArrowRight className="h-5 w-5" />
-        </Link>
+        </a>
       </div>
     </section>
   );
@@ -307,10 +369,16 @@ function PedidoBanner() {
 
 function FaqSection() {
   return (
-    <section className="container mx-auto px-4 py-24 md:px-8 md:py-32">
-      <SectionHeading eyebrow="Dúvidas Frequentes" title="Confira as dúvidas mais comuns!" align="center" />
-      <div className="mt-14 grid items-start gap-12 lg:grid-cols-[1fr_420px]">
-        <Accordion type="single" collapsible>
+    <section className="container mx-auto px-4 py-16 md:px-8 md:py-24">
+      <div id="duvidas" className="scroll-mt-28">
+        <SectionHeading
+          eyebrow="Dúvidas Frequentes"
+          title="Confira as dúvidas mais comuns!"
+          align="center"
+        />
+      </div>
+      <div className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_420px]">
+        <Accordion type="single" collapsible className="mx-auto w-full max-w-[860px]">
           {faqs.map((f, i) => (
             <AccordionItem key={f.q} value={`item-${i}`} className="border-border">
               <AccordionTrigger className="py-5 text-left font-semibold hover:text-leaf hover:no-underline">
@@ -320,17 +388,28 @@ function FaqSection() {
             </AccordionItem>
           ))}
         </Accordion>
-        <img src={faqImg} alt="Copo de açaí Amazonas Berry" className="hidden w-full rounded-lg object-cover lg:block" />
+        <img
+          src={faqImg}
+          alt="Copo de açaí Amazonas Berry"
+          className="hidden w-full rounded-lg object-cover lg:block"
+        />
       </div>
     </section>
   );
 }
 
 function MosaicSection() {
-  const images = [mosaicPicole, mosaicAcompanhamentos, mosaicAcai, mosaicBeach, mosaicIfood, mosaicAtletas];
+  const images = [
+    mosaicPicole,
+    mosaicAcompanhamentos,
+    mosaicAcai,
+    mosaicBeach,
+    mosaicIfood,
+    mosaicAtletas,
+  ];
 
   return (
-    <section className="px-4 md:px-8">
+    <section id="experiencia" className="scroll-mt-24 px-4 md:px-8">
       <div className="container mx-auto">
         <h2 className="mx-auto max-w-5xl text-center font-display text-4xl font-bold leading-[1.08] md:text-6xl">
           Aquele açaí que combina com tudo!
@@ -338,7 +417,10 @@ function MosaicSection() {
       </div>
       <div className="mx-auto mt-10 grid max-w-7xl grid-cols-1 overflow-hidden rounded-lg border border-border bg-surface shadow-[var(--shadow-card)] sm:grid-cols-2 lg:grid-cols-3">
         {images.map((src) => (
-          <div key={src} className="group aspect-[4/3] overflow-hidden border-border bg-background sm:border-r sm:border-b">
+          <div
+            key={src}
+            className="group aspect-[4/3] overflow-hidden border-border bg-background sm:border-r sm:border-b"
+          >
             <img
               src={src}
               alt="Mosaico Amazonas Berry"
@@ -353,15 +435,18 @@ function MosaicSection() {
 
 function CarreirasSection() {
   return (
-    <section className="container mx-auto px-4 pt-24 md:px-8 md:pt-32">
+    <section
+      id="trabalhe-conosco"
+      className="scroll-mt-24 container mx-auto px-4 pt-16 md:px-8 md:pt-24"
+    >
       <div className="grid items-center gap-10 rounded-lg bg-surface p-6 md:grid-cols-2 md:p-10">
         <ProductImage src={careerImg} alt="Pote de açaí Amazonas Berry" />
         <div>
           <h2 className="mt-3 font-display text-4xl font-bold">Trabalhe Conosco</h2>
           <p className="mt-4 text-muted-foreground">
-            Junte-se à nós e faça parte de uma equipe comprometida com a excelência e a sustentabilidade.
-            Oferecemos um ambiente dinâmico e oportunidades de crescimento. Venha construir um futuro promissor
-            conosco!
+            Junte-se à nós e faça parte de uma equipe comprometida com a excelência e a
+            sustentabilidade. Oferecemos um ambiente dinâmico e oportunidades de crescimento. Venha
+            construir um futuro promissor conosco!
           </p>
           <a
             href="#"
@@ -378,12 +463,14 @@ function CarreirasSection() {
 
 function FranquiasSection() {
   return (
-    <section className="container mx-auto px-4 pt-24 md:px-8 md:pt-32">
-      <SectionHeading eyebrow="Franquias Amazonas Berry" title="Franquias Amazonas Berry" align="center" />
+    <section className="container mx-auto px-4 pt-16 md:px-8 md:pt-24">
+      <div id="franquias" className="scroll-mt-28">
+        <SectionHeading title="Franquias Amazonas Berry" align="center" />
+      </div>
       <p className="mx-auto mt-6 max-w-4xl text-center text-lg text-muted-foreground">
-        Se você busca uma oportunidade de negócio de sucesso no setor de alimentação, torne-se um licenciado da
-        marca. Somos uma marca sólida, inovadora e apaixonada por oferecer a melhor experiência em sabores aos
-        nossos clientes.
+        Se você busca uma oportunidade de negócio de sucesso no setor de alimentação, torne-se um
+        licenciado da marca. Somos uma marca sólida, inovadora e apaixonada por oferecer a melhor
+        experiência em sabores aos nossos clientes.
       </p>
 
       <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -405,14 +492,21 @@ function FranquiasSection() {
         <div className="absolute inset-0 bg-gradient-to-br from-brand/35 via-surface to-leaf/10" />
         <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-leaf/10 blur-3xl" />
         <p className="relative max-w-4xl text-lg font-medium text-foreground">
-          Ao investir na Amazonas Berry, você tem a vantagem de contar com nosso know-how consolidado no mercado.
-          Além disso, oferecemos suporte desde a abertura da parceria até o funcionamento diário do negócio.
+          Ao investir na Amazonas Berry, você tem a vantagem de contar com nosso know-how
+          consolidado no mercado. Além disso, oferecemos suporte desde a abertura da parceria até o
+          funcionamento diário do negócio.
         </p>
         <div className="relative mt-8 flex flex-wrap gap-3">
-          <a href="#" className="inline-flex items-center gap-2 rounded-md bg-leaf px-6 py-3 font-bold text-leaf-foreground">
+          <a
+            href="#"
+            className="inline-flex items-center gap-2 rounded-md bg-leaf px-6 py-3 font-bold text-leaf-foreground"
+          >
             <MessageCircle className="h-4 w-4" /> Entre em contato
           </a>
-          <a href="tel:1438152514" className="inline-flex items-center gap-2 rounded-md border border-border bg-background/40 px-6 py-3 font-semibold text-foreground transition hover:border-leaf hover:text-leaf">
+          <a
+            href="tel:1438152514"
+            className="inline-flex items-center gap-2 rounded-md border border-border bg-background/40 px-6 py-3 font-semibold text-foreground transition hover:border-leaf hover:text-leaf"
+          >
             <Phone className="h-4 w-4" /> 14 3815-2514
           </a>
         </div>
@@ -423,26 +517,44 @@ function FranquiasSection() {
 
 function OndeEncontrarTeaser() {
   return (
-    <section className="container mx-auto px-4 pt-24 md:px-8 md:pt-32">
-      <SectionHeading eyebrow="Onde Encontrar" title="Onde Encontrar" align="center" />
-      <div className="mt-10 overflow-hidden rounded-lg border border-border shadow-[var(--shadow-card)]">
+    <section className="container mx-auto px-4 pt-16 md:px-8 md:pt-24">
+      <div id="onde-encontrar" className="scroll-mt-28">
+        <SectionHeading eyebrow="Onde Encontrar" title="Onde Encontrar" align="center" />
+      </div>
+      <div className="mt-8 overflow-hidden rounded-lg border border-border shadow-[var(--shadow-card)]">
         <iframe
           title="Mapa Amazonas Berry"
           src="https://www.google.com/maps?q=R.%20Milton%20Meris%20Jaqueta,%20191,%20Botucatu,%20SP&output=embed"
           width="100%"
-          height="360"
+          height="320"
           loading="lazy"
           className="block"
         />
       </div>
-      <div className="mx-auto mt-8 grid max-w-4xl gap-4 md:grid-cols-3">
-        <InfoCard icon={<MapPin className="h-5 w-5" />} title="Endereço:">
+      <div className="mx-auto mt-6 grid max-w-5xl gap-5 md:grid-cols-3">
+        <InfoCard
+          icon={<MapPin className="h-5 w-5" />}
+          eyebrow="Nossa loja"
+          title="Endereço"
+          href="https://www.google.com/maps/search/?api=1&query=R.%20Milton%20Meris%20Jaqueta,%20191,%20Botucatu,%20SP"
+          actionLabel="Ver no mapa"
+        >
           R. Milton Meris Jaqueta, 191 - Vl Carmelo - Botucatu/SP
         </InfoCard>
-        <InfoCard icon={<MessageCircle className="h-5 w-5" />} title="WhatsApp">
+        <InfoCard
+          icon={<MessageCircle className="h-5 w-5" />}
+          eyebrow="Atendimento"
+          title="WhatsApp"
+          href="https://wa.me/5511941091607"
+          actionLabel="Chamar agora"
+        >
           (11) 94109-1607
         </InfoCard>
-        <InfoCard icon={<Clock className="h-5 w-5" />} title="Horário de Funcionamento:">
+        <InfoCard
+          icon={<Clock className="h-5 w-5" />}
+          eyebrow="Aberto todos os dias"
+          title="Horário de Funcionamento"
+        >
           Todos os dias - 11h até às 21h45
         </InfoCard>
       </div>
@@ -450,20 +562,63 @@ function OndeEncontrarTeaser() {
   );
 }
 
-function ProductImage({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+function ProductImage({
+  src,
+  alt,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
   return (
     <div className={`overflow-hidden rounded-lg bg-surface ${className}`}>
-      <img src={src} alt={alt} loading="lazy" className="h-full max-h-[520px] w-full object-contain" />
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className="h-full max-h-[520px] w-full object-contain"
+      />
     </div>
   );
 }
 
-function Pillar({ image, title, children }: { image: string; title: string; children: React.ReactNode }) {
+function Pillar({
+  image,
+  icon,
+  eyebrow,
+  title,
+  children,
+}: {
+  image: string;
+  icon: React.ReactNode;
+  eyebrow: string;
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="rounded-lg border border-border bg-surface p-6 text-center">
-      <img src={image} alt="" className="mx-auto mb-4 h-16 w-24 object-contain" />
-      <h3 className="font-display text-lg font-bold">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{children}</p>
+    <div className="group relative min-h-[280px] overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(145deg,oklch(0.27_0.075_325),oklch(0.18_0.05_320))] p-6 shadow-[var(--shadow-card)] transition duration-300 hover:-translate-y-1 hover:border-leaf/55 hover:shadow-[var(--shadow-brand)]">
+      <div className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-brand/25 blur-3xl transition duration-500 group-hover:bg-leaf/20" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-leaf/10 to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
+
+      <div className="relative flex items-start justify-between gap-4">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-leaf text-leaf-foreground shadow-lg shadow-leaf/20 transition duration-300 group-hover:scale-105">
+          {icon}
+        </div>
+        <img
+          src={image}
+          alt=""
+          className="h-20 w-28 object-contain drop-shadow-[0_16px_18px_oklch(0.08_0.04_320_/_0.45)] transition duration-300 group-hover:-rotate-3 group-hover:scale-110"
+        />
+      </div>
+
+      <div className="relative mt-8">
+        <span className="inline-flex rounded-md border border-leaf/25 bg-leaf/10 px-3 py-1 text-xs font-bold uppercase text-leaf">
+          {eyebrow}
+        </span>
+        <h3 className="mt-4 font-display text-xl font-bold leading-tight">{title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{children}</p>
+      </div>
     </div>
   );
 }
@@ -495,7 +650,12 @@ function CarouselShowcase({
   return (
     <div className="relative grid grid-cols-2 gap-3">
       {images.map((src) => (
-        <img key={src} src={src} alt={alt} className="aspect-square rounded-lg bg-surface object-contain p-4" />
+        <img
+          key={src}
+          src={src}
+          alt={alt}
+          className="aspect-square rounded-lg bg-surface object-contain p-4"
+        />
       ))}
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-lg bg-brand px-6 py-5 text-center shadow-[var(--shadow-brand)]">
         <p className="font-display text-3xl font-bold text-white">{metric}</p>
@@ -505,14 +665,58 @@ function CarouselShowcase({
   );
 }
 
-function InfoCard({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
-  return (
-    <div className="rounded-lg border border-border bg-surface p-6 text-center">
-      <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-md bg-brand/20 text-leaf">
-        {icon}
+function InfoCard({
+  icon,
+  eyebrow,
+  title,
+  href,
+  actionLabel,
+  children,
+}: {
+  icon: React.ReactNode;
+  eyebrow: string;
+  title: string;
+  href?: string;
+  actionLabel?: string;
+  children: React.ReactNode;
+}) {
+  const content = (
+    <>
+      <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-brand/25 blur-3xl transition duration-500 group-hover:bg-leaf/20" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-leaf/10 to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
+
+      <div className="relative flex items-start justify-between gap-4">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-leaf text-leaf-foreground shadow-lg shadow-leaf/20 transition duration-300 group-hover:scale-105">
+          {icon}
+        </div>
+        <span className="rounded-md border border-leaf/25 bg-leaf/10 px-3 py-1 text-xs font-bold uppercase text-leaf">
+          {eyebrow}
+        </span>
       </div>
-      <h3 className="font-display font-bold">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{children}</p>
-    </div>
+
+      <div className="relative mt-8">
+        <h3 className="font-display text-2xl font-bold leading-tight">{title}</h3>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">{children}</p>
+      </div>
+
+      {actionLabel ? (
+        <div className="relative mt-6 inline-flex items-center gap-2 text-sm font-bold text-leaf opacity-85 transition group-hover:gap-3 group-hover:opacity-100">
+          {actionLabel} <ArrowUpRight className="h-4 w-4" />
+        </div>
+      ) : null}
+    </>
   );
+
+  const className =
+    "group relative min-h-[250px] overflow-hidden rounded-lg border border-white/10 bg-[linear-gradient(145deg,oklch(0.27_0.075_325),oklch(0.18_0.05_320))] p-6 shadow-[var(--shadow-card)] transition duration-300 hover:-translate-y-1 hover:border-leaf/55 hover:shadow-[var(--shadow-brand)]";
+
+  if (href) {
+    return (
+      <a href={href} target="_blank" rel="noreferrer" className={className}>
+        {content}
+      </a>
+    );
+  }
+
+  return <div className={className}>{content}</div>;
 }

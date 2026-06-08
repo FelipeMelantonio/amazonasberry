@@ -1,5 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import faqImg from "@/assets/copo-acai-duvidas.webp";
 
 export const Route = createFileRoute("/faq")({
@@ -48,8 +53,8 @@ function Faq() {
         </h1>
       </div>
 
-      <div className="mt-16 grid items-start gap-12 lg:grid-cols-[1fr_420px]">
-        <Accordion type="single" collapsible>
+      <div className="mt-16 grid items-center gap-12 lg:grid-cols-[1fr_420px]">
+        <Accordion type="single" collapsible className="mx-auto w-full max-w-[860px]">
           {faqs.map((f, i) => (
             <AccordionItem key={f.q} value={`item-${i}`} className="border-border">
               <AccordionTrigger className="py-5 text-left font-semibold hover:text-leaf hover:no-underline">
@@ -60,7 +65,12 @@ function Faq() {
           ))}
         </Accordion>
 
-        <img src={faqImg} alt="Copo de açaí Amazonas Berry" loading="lazy" className="hidden w-full rounded-lg lg:block" />
+        <img
+          src={faqImg}
+          alt="Copo de açaí Amazonas Berry"
+          loading="lazy"
+          className="hidden w-full rounded-lg lg:block"
+        />
       </div>
     </div>
   );

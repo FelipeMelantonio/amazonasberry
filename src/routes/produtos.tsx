@@ -32,7 +32,7 @@ function ProdutosPage() {
   const filtered = active === "Todos" ? products : products.filter((p) => p.category === active);
 
   return (
-    <div className="container mx-auto px-4 py-16 md:px-8 md:py-24">
+    <div className="container mx-auto px-4 pb-6 pt-2 md:px-8 md:pb-8 md:pt-4">
       <SectionHeading
         eyebrow="Catálogo"
         title={
@@ -44,7 +44,7 @@ function ProdutosPage() {
         align="center"
       />
 
-      <div className="mt-10 flex flex-wrap justify-center gap-2">
+      <div className="mt-5 flex flex-wrap justify-center gap-2">
         {categories.map((c) => (
           <button
             key={c}
@@ -60,7 +60,7 @@ function ProdutosPage() {
         ))}
       </div>
 
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {filtered.map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}
