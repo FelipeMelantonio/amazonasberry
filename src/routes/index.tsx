@@ -238,7 +238,6 @@ function Sobre() {
       <div className="mt-16 grid gap-5 md:grid-cols-3">
         <Pillar
           image={acaiFruta1}
-          icon={<Settings className="h-5 w-5" />}
           eyebrow="Escolha livre"
           title="Personalização de Produtos"
         >
@@ -247,7 +246,6 @@ function Sobre() {
         </Pillar>
         <Pillar
           image={acaiFruta2}
-          icon={<Users className="h-5 w-5" />}
           eyebrow="Cuidado real"
           title="Atendimento Excepcional"
         >
@@ -256,7 +254,6 @@ function Sobre() {
         </Pillar>
         <Pillar
           image={acaiFruta3}
-          icon={<Leaf className="h-5 w-5" />}
           eyebrow="Loja acolhedora"
           title="Ambiente aconchegante e Agradável"
         >
@@ -585,13 +582,11 @@ function ProductImage({
 
 function Pillar({
   image,
-  icon,
   eyebrow,
   title,
   children,
 }: {
   image: string;
-  icon: React.ReactNode;
   eyebrow: string;
   title: string;
   children: React.ReactNode;
@@ -601,10 +596,7 @@ function Pillar({
       <div className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-brand/25 blur-3xl transition duration-500 group-hover:bg-leaf/20" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-leaf/10 to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
 
-      <div className="relative flex items-start justify-between gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-leaf text-leaf-foreground shadow-lg shadow-leaf/20 transition duration-300 group-hover:scale-105">
-          {icon}
-        </div>
+      <div className="relative flex justify-center">
         <img
           src={image}
           alt=""
