@@ -6,6 +6,20 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { useCart } from "@/lib/cart";
 
+const smoothScroll = (targetY: number, duration = 700) => {
+  const startY = window.scrollY;
+  const distance = targetY - startY;
+  const startTime = performance.now();
+  const ease = (t: number) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const step = (now: number) => {
+    const progress = Math.min((now - startTime) / duration, 1);
+    window.scrollTo(0, startY + distance * ease(progress));
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+
 const nav = [
   { href: "/#sobre", section: "sobre", label: "Sobre Nós" },
   { href: "/#produtos", section: "produtos", label: "Produtos" },
@@ -36,6 +50,13 @@ export function Header() {
     }
 
     const sectionIds = nav.map((item) => item.section);
+
+    const hashSection = location.hash.replace("#", "");
+    if (hashSection && sectionIds.includes(hashSection as (typeof sectionIds)[number])) {
+      clickedSection.current = { section: hashSection, until: Date.now() + 1500 };
+      setActiveSection(hashSection);
+    }
+
     const updateActiveSection = () => {
       if (clickedSection.current && Date.now() < clickedSection.current.until) {
         setActiveSection(clickedSection.current.section);
@@ -73,10 +94,18 @@ export function Header() {
     return `${baseClassName} ${isHomeSection || isProductsRoute ? "text-leaf" : ""}`;
   };
 
-  const activateSection = (section: string) => {
+  const activateSection = (section: string, e?: React.MouseEvent<HTMLAnchorElement>) => {
+    if (location.pathname !== "/") return;
+
+    e?.preventDefault();
     clickedSection.current = { section, until: Date.now() + 1200 };
     setActiveSection(section);
-    window.setTimeout(() => setActiveSection(section), 120);
+
+    const target = document.getElementById(section);
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.scrollY - 64;
+      smoothScroll(top);
+    }
   };
 
   return (
@@ -88,14 +117,14 @@ export function Header() {
       }`}
     >
       <div className="container mx-auto flex items-center justify-between h-16 px-4 md:px-8">
-        <Logo />
+        <Logo onClick={(e) => { if (location.pathname === "/") { e.preventDefault(); smoothScroll(0); } }} />
 
         <nav className="hidden lg:flex items-center gap-1">
           {nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              onClick={() => activateSection(item.section)}
+              onClick={(e) => activateSection(item.section, e)}
               className={getNavClassName(
                 item.section,
                 "px-3 py-2 text-sm font-semibold text-foreground/80 hover:text-foreground transition-colors rounded-md",
@@ -144,8 +173,8 @@ export function Header() {
                   <a
                     key={item.href}
                     href={item.href}
-                    onClick={() => {
-                      activateSection(item.section);
+                    onClick={(e) => {
+                      activateSection(item.section, e);
                       setOpen(false);
                     }}
                     className={getNavClassName(

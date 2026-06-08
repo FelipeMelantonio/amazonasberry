@@ -66,7 +66,7 @@ export function ProductCard({ product }: { product: Product }) {
           <button
             type="button"
             onClick={addToCart}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-leaf hover:bg-leaf/90 text-leaf-foreground text-sm font-bold transition-colors shadow-[var(--shadow-brand)]"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-leaf hover:bg-leaf/90 text-leaf-foreground text-sm font-bold transition-colors shadow-[var(--shadow-brand)] cursor-pointer"
           >
             <ShoppingBag className="w-4 h-4" /> Adicionar
           </button>

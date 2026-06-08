@@ -59,7 +59,7 @@ function Cart() {
                     </div>
                     <button
                       onClick={() => removeItem(idx)}
-                      className="rounded-md p-2 text-muted-foreground transition hover:bg-background hover:text-destructive"
+                      className="rounded-md p-2 text-muted-foreground transition hover:bg-background hover:text-destructive cursor-pointer"
                       aria-label="Remover"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -69,7 +69,7 @@ function Cart() {
                     <div className="inline-flex items-center rounded-full border border-border bg-background">
                       <button
                         onClick={() => updateQty(idx, -1)}
-                        className="p-2 transition hover:text-leaf"
+                        className="p-2 transition hover:text-leaf cursor-pointer"
                         aria-label="Diminuir"
                       >
                         <Minus className="h-3.5 w-3.5" />
@@ -77,7 +77,7 @@ function Cart() {
                       <span className="w-8 text-center text-sm font-semibold">{item.qty}</span>
                       <button
                         onClick={() => updateQty(idx, 1)}
-                        className="p-2 transition hover:text-leaf"
+                        className="p-2 transition hover:text-leaf cursor-pointer"
                         aria-label="Aumentar"
                       >
                         <Plus className="h-3.5 w-3.5" />
